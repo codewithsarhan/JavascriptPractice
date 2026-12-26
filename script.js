@@ -1,22 +1,33 @@
-let array = [0, 4, 7, 12, 0, 9, 15, 2 ,11 ];
+let prices = [850, 1200, 450, 4000];
 
-let zero = 0 ;
-let even = 0 ;
-let odd = 0 ;
-let others = 0 ;
+let subtotal = 0 ;
+let discount = 0 ;
+let finalBill = 0 ;
 
-for(let value of array){
-    if (value === 0) {
-        zero++
-    }else if (value%2 === 0) {
-        even++
-    }else if (value%3 === 0) {
-        odd++
-    }else{
-        others++
-    }
+
+function discountApply(price , discountPercent){
+
+    const amountDiscount = price * (discountPercent / 100)
+    return price - amountDiscount
+
 }
 
-console.log("Zero Quantity" , zero);
-console.log("Odd Quantity" , odd);
-console.log("Even Quantity" , even);
+for(let i = 0 ; i < prices.length ; i++){
+
+    subtotal += prices[i]
+
+    if (subtotal >= 3000) {
+        finalBill = discountApply(subtotal , 10)
+    }else if (subtotal > 1500  || subtotal <= 2999) {
+        finalBill = discountApply(subtotal , 5)
+    }else if(subtotal <= 1500){
+        finalBill = discountApply(subtotal , 0)
+    }
+
+    discount = subtotal - finalBill ;
+
+}
+
+console.log("Subtotal" , subtotal);
+console.log("FinalBill" , finalBill);
+console.log("Discount" , discount);
