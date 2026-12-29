@@ -1,17 +1,21 @@
-for(let i = 0 ; i <= 20 ; i++){
+let password = "sarh";
 
-    if (i%3 === 0 && i%5 === 0) {
-        console.log("FizzBuzz" , i);
+function passwordChecker(){
+
+    if (password.length <= 6) {
+        console.log("Weak password");
         
-    }else if (i%3 === 0) {
-        console.log("Fizz" , i);
+    }else if (password.length >= 6 && password.length <= 9) {
+        console.log("Medium password");
         
-    }else if (i%5 === 0) {
-        console.log("Buzz" , i);
+    }else if (password.length >= 9) {
+        console.log("Strong password");
         
     }else{
-        console.log(i);
+        console.log("Write password First");
         
     }
 
 }
+
+passwordChecker()
