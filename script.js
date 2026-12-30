@@ -1,28 +1,27 @@
-let findMax = [-10, -3, -25];
+function getDeliveryFee(amount , city){
 
-let max = findMax[0]
-
-function numbers(maxVal) {
-
-    if (findMax.length === 0) {
-        return null
-    } else {
-
-        for (let val of findMax) {
-
-
-            if (val > maxVal) {
-
-                maxVal = val;
-
-            }
-
-        }
-
+    if (amount >= 2500) {
+        return 0
+    }else if(city === "karachi"){
+        return 150
+    }else{
+        return 300
     }
 
-
-    return maxVal
 }
 
-console.log(numbers(max));
+
+
+function calculateFinalBill(amount){
+
+    let deliveryFee = getDeliveryFee();
+    return amount + deliveryFee ;
+
+}
+
+
+
+
+console.log(calculateFinalBill(1800,"Karachi"))
+console.log(calculateFinalBill(2500,"lahore"))
+console.log(calculateFinalBill(3500,"islamabad"))
