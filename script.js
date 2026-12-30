@@ -1,21 +1,28 @@
-let password = "sarh";
+let findMax = [-10, -3, -25];
 
-function passwordChecker(){
+let max = findMax[0]
 
-    if (password.length <= 6) {
-        console.log("Weak password");
-        
-    }else if (password.length >= 6 && password.length <= 9) {
-        console.log("Medium password");
-        
-    }else if (password.length >= 9) {
-        console.log("Strong password");
-        
-    }else{
-        console.log("Write password First");
-        
+function numbers(maxVal) {
+
+    if (findMax.length === 0) {
+        return null
+    } else {
+
+        for (let val of findMax) {
+
+
+            if (val > maxVal) {
+
+                maxVal = val;
+
+            }
+
+        }
+
     }
 
+
+    return maxVal
 }
 
-passwordChecker()
+console.log(numbers(max));
