@@ -1,27 +1,31 @@
-function getDeliveryFee(amount , city){
 
-    if (amount >= 2500) {
-        return 0
-    }else if(city === "karachi"){
-        return 150
-    }else{
-        return 300
-    }
+function longestHotStreak(temps, limit) {
 
+let streak = 0 ;
+let oldStreak  = 0 ;
+
+for (let temp of temps) {
+
+if (temp >= limit) {
+    streak++
+}else if (temp < limit) {
+    streak = 0
+}else{
+    streak = 0
+}
+
+if (streak > oldStreak) {
+    oldStreak = streak
 }
 
 
 
-function calculateFinalBill(amount){
+}
+console.log( "Last Streak" , streak);
+console.log( "High Streak" ,oldStreak);
 
-    let deliveryFee = getDeliveryFee();
-    return amount + deliveryFee ;
+return oldStreak
 
 }
 
-
-
-
-console.log(calculateFinalBill(1800,"Karachi"))
-console.log(calculateFinalBill(2500,"lahore"))
-console.log(calculateFinalBill(3500,"islamabad"))
+console.log(longestHotStreak([40, 41, 42, 30, 44 , 100], 40));
