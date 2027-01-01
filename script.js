@@ -1,31 +1,21 @@
+function countValidDays(readings){
 
-function longestHotStreak(temps, limit) {
+    let validDays = 0 ;
 
-let streak = 0 ;
-let oldStreak  = 0 ;
+    if (readings.length <= 1) {
+        return 0
+    }
 
-for (let temp of temps) {
+    for(let i = 1 ; i < readings.length ; i++){
 
-if (temp >= limit) {
-    streak++
-}else if (temp < limit) {
-    streak = 0
-}else{
-    streak = 0
-}
+        if (readings[i] >= readings[i - 1]) {
+            validDays++
+        }
 
-if (streak > oldStreak) {
-    oldStreak = streak
-}
+    }
 
-
-
-}
-console.log( "Last Streak" , streak);
-console.log( "High Streak" ,oldStreak);
-
-return oldStreak
+return validDays;
 
 }
 
-console.log(longestHotStreak([40, 41, 42, 30, 44 , 100], 40));
+console.log(countValidDays([100, 120, 120, 115, 140]));
