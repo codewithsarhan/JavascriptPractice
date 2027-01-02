@@ -1,21 +1,38 @@
-function countValidDays(readings){
 
-    let validDays = 0 ;
+const checkBigOrders = (orderList, minAmount) => {
 
-    if (readings.length <= 1) {
-        return 0
-    }
+    let orders = [];
+    let countOrders = 0;
+    let totalVariable = 0;
 
-    for(let i = 1 ; i < readings.length ; i++){
+    for (let i = 0; i < orderList.length; i++) {
 
-        if (readings[i] >= readings[i - 1]) {
-            validDays++
+        if (orderList[i] >= minAmount) {
+
+            
+            console.log(`${orders.push(orderList[i])} bara order hain`);
+            countOrders++
+            totalVariable++
+            
+
+        } else if(orderList[i] <= minAmount){
+
+            console.log(`koi order nahi`);
+            totalVariable++
+            
+
         }
 
     }
 
-return validDays;
+    console.log(countOrders , "Big Oders");
+    console.log(totalVariable , "Total Orders");
+    
+    return orders
 
 }
 
-console.log(countValidDays([100, 120, 120, 115, 140]));
+// checkBigOrders([ 450, 1200, 800, 2500, 300, 1500 ], 1000);
+
+console.log(checkBigOrders([450, 1200, 800, 2500, 300, 1500], 1000))
+
